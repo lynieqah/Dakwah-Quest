@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <!-- Tetapan asas viewport dan pengekodan karakter -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dakwah Pemacu Kemajuan | #C8A2C8 Dream Islamic</title>
+
+    <!-- Tailwind CSS untuk susun atur responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tone.js untuk kesan bunyi interaktif tanpa fail audio luar -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & Amiri (tulisan Arab) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi warna tema #C8A2C8 Dream Islamic -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        arab: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        lilac: {
+                            50: '#fcf9fc',
+                            100: '#f7eff7',
+                            200: '#eedcef',
+                            300: '#e0c2e0',
+                            400: '#c8a2c8',
+                            500: '#b383b3',
+                            600: '#976397',
+                            700: '#7b4e7b',
+                            800: '#654065',
+                            900: '#533653',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang bergradasi #C8A2C8 Dream Islamic */
+        body {
+            background-color: #fcf9fc;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(200, 162, 200, 0.34) 0px, transparent 52%),
+                radial-gradient(at 100% 0%, rgba(238, 220, 239, 0.90) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(179, 131, 179, 0.25) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(247, 239, 247, 0.95) 0px, transparent 52%);
+            background-attachment: fixed;
+        }
+
+        /* Corak geometri Islam halus berasaskan #C8A2C8 */
+        .islamic-motif {
+            background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23976397' fill-opacity='0.06'%3E%3Cpath d='M32 0l8 8-8 8-8-8 8-8zm0 48l8 8-8 8-8-8 8-8zM0 32l8-8 8 8-8 8-8-8zm48 0l8-8 8 8-8 8-8-8zM16 16l4.5 4.5L16 25l-4.5-4.5L16 16zm32 0l4.5 4.5L48 25l-4.5-4.5L48 16zM16 48l4.5-4.5L16 39l-4.5 4.5L16 48zm32 0l4.5-4.5L48 39l-4.5 4.5L48 48z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Kad kaca lembut */
+        .dream-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(200, 162, 200, 0.55);
+        }
+
+        /* Gaya teks Arab */
+        .arab-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            line-height: 2.25;
+        }
+
+        /* Animasi masuk lembut */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Gaya tab navigasi aktif */
+        .nav-pill.active {
+            background-color: #7b4e7b;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(123, 78, 123, 0.28);
+        }
+
+        /* Gaya tab permainan aktif */
+        .game-pill.active {
+            background-color: #976397;
+            color: #ffffff;
+            border-color: #976397;
+            box-shadow: 0 4px 12px rgba(151, 99, 151, 0.25);
+        }
+
+        /* Putaran roda dakwah */
+        #wheel-canvas {
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col islamic-motif">
+
+    <!-- Notifikasi Toast (pengganti alert) -->
+    <div id="toast-box" class="fixed top-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-[-16px] opacity-0">
+        <div class="dream-card px-5 py-3 rounded-2xl shadow-xl border-l-4 border-lilac-600 flex items-center gap-3">
+            <span id="toast-icon" class="text-xl">💜</span>
+            <p id="toast-text" class="font-medium text-sm text-lilac-900"></p>
+        </div>
+    </div>
+
+    <!-- Header & Navigasi Utama -->
+    <header class="sticky top-0 z-40 dream-card border-b border-lilac-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col xl:flex-row items-center justify-between gap-3">
+            <!-- Identiti Laman -->
+            <div class="flex items-center justify-between w-full xl:w-auto gap-3">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('utama')">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-lilac-400 to-lilac-700 text-white flex items-center justify-center shadow-md">
+                        <span class="text-2xl">🕌</span>
+                    </div>
+                    <div>
+                        <h1 class="font-heading font-bold text-lg text-lilac-900 leading-tight">Dakwah Pemacu Kemajuan</h1>
+                        <p class="text-xs text-lilac-700 font-medium">Pendidikan Islam Tingkatan 4 • Surah Fussilat: 33</p>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Bintang & Markah Mudah Alih -->
+                <div class="flex xl:hidden items-center gap-2">
+                    <div class="flex items-center gap-1 bg-lilac-100 px-2.5 py-1 rounded-full border border-lilac-300">
+                        <span class="text-xs">⭐</span>
+                        <span id="stars-mobile" class="font-bold text-lilac-900 text-xs">0</span>
+                    </div>
+                    <div class="flex items-center gap-1 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+                        <span class="text-xs">🏆</span>
+                        <span id="score-mobile" class="font-bold text-amber-800 text-xs">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Navigasi Utama -->
+            <nav class="flex items-center gap-1 overflow-x-auto w-full xl:w-auto pb-1 xl:pb-0">
+                <button onclick="switchTab('utama')" id="nav-utama" class="nav-pill active px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-lilac-800 hover:bg-lilac-100 transition whitespace-nowrap">
+                    🏠 Utama
+                </button>
+                <button onclick="switchTab('rph')" id="nav-rph" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-lilac-800 hover:bg-lilac-100 transition whitespace-nowrap">
+                    📋 RPH & PAK-21
+                </button>
+                <button onclick="switchTab('ayat')" id="nav-ayat" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-lilac-800 hover:bg-lilac-100 transition whitespace-nowrap">
+                    📖 Ayat & Maksud
+                </button>
+                <button onclick="switchTab('dakwah')" id="nav-dakwah" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-lilac-800 hover:bg-lilac-100 transition whitespace-nowrap">
+                    📢 Dakwah & Peta Buih
+                </button>
+                <button onclick="switchTab('permainan')" id="nav-permainan" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-lilac-800 hover:bg-lilac-100 transition whitespace-nowrap">
+                    🎮 Permainan
+                </button>
+                <button onclick="switchTab('pbd')" id="nav-pbd" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-lilac-800 hover:bg-lilac-100 transition whitespace-nowrap">
+                    📊 PBD & TP
+                </button>
+                <button onclick="switchTab('kuiz')" id="nav-kuiz" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-lilac-800 hover:bg-lilac-100 transition whitespace-nowrap">
+                    📝 Kuiz Tiket Keluar
+                </button>
+            </nav>
+
+            <!-- Lencana Markah, Bintang & Butang Utiliti Desktop -->
+            <div class="hidden xl:flex items-center gap-2">
+                <div class="flex items-center gap-1.5 bg-lilac-100 px-3 py-1.5 rounded-full border border-lilac-300" title="Bintang Pendakwah Muda">
+                    <span>⭐</span>
+                    <span id="stars-desktop" class="font-bold text-lilac-900 text-sm">0</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200" title="Jumlah Markah">
+                    <span>🏆</span>
+                    <span id="score-desktop" class="font-bold text-amber-800 text-sm">0</span>
+                </div>
+                <button onclick="resetAllProgress()" class="p-2 rounded-xl bg-lilac-100 hover:bg-rose-100 text-lilac-800 hover:text-rose-700 transition" title="Tetapkan Semula Markah & Kemajuan">
+                    🔄
+                </button>
+                <button onclick="toggleSound()" id="sound-toggle-btn" class="p-2 rounded-xl bg-lilac-100 hover:bg-lilac-200 text-lilac-800 transition" title="Hidup / Matikan Bunyi">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kandungan Utama -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 md:py-8">
+
+        <!-- ================= 1. LAMAN UTAMA ================= -->
+        <section id="tab-utama" class="tab-panel fade-in space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-lilac-400 via-lilac-600 to-lilac-800 text-white p-8 md:p-12 shadow-xl">
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold tracking-wider uppercase border border-white/30">
+                        Bidang Al-Quran • Tingkatan 4 • 60 Minit
+                    </span>
+                    <h2 class="font-heading text-3xl md:text-5xl font-extrabold leading-tight">
+                        Dakwah Pemacu Kemajuan
+                    </h2>
+                    <p class="text-lilac-50 text-base md:text-lg leading-relaxed">
+                        Modul pembelajaran interaktif berdasarkan <strong>Surah Fussilat, Ayat 33</strong> selaras dengan Rancangan Pengajaran Harian (RPH). Kuasai bacaan bertajwid, maksud ayat, maksud dakwah serta contoh dakwah melalui aktiviti dan permainan menyeronokkan!
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="switchTab('ayat')" class="px-6 py-3 rounded-2xl bg-white text-lilac-900 font-bold shadow-lg hover:bg-lilac-50 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                            📖 Baca & Faham Ayat
+                        </button>
+                        <button onclick="switchTab('permainan')" class="px-6 py-3 rounded-2xl bg-lilac-900/60 hover:bg-lilac-900 text-white border border-white/30 font-bold transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                            🎮 Main Permainan Interaktif
+                        </button>
+                        <button onclick="switchTab('kuiz')" class="px-6 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                            📝 Jawab Tiket Keluar
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-white/15 blur-2xl"></div>
+                <div class="absolute right-8 top-8 text-white/15 font-arab text-8xl hidden md:block select-none">فصلت ٣٣</div>
+            </div>
+
+            <!-- Kad Ringkasan 3 Hasil Pembelajaran Utama -->
+            <div class="grid sm:grid-cols-3 gap-5">
+                <div onclick="switchTab('ayat')" class="dream-card rounded-3xl p-6 cursor-pointer hover:shadow-lg hover:border-lilac-400 transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-lilac-100 text-lilac-700 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">📖</div>
+                    <span class="text-xs font-bold text-lilac-600 uppercase">Hasil Pembelajaran 1</span>
+                    <h3 class="font-heading font-bold text-lg text-lilac-900 mt-1">Bacaan Bertajwid</h3>
+                    <p class="text-sm text-slate-600 mt-1.5">Membaca ayat 33 Surah Fussilat dengan betul, lancar serta bertajwid secara talaqqi musyafahah.</p>
+                </div>
+
+                <div onclick="switchTab('ayat')" class="dream-card rounded-3xl p-6 cursor-pointer hover:shadow-lg hover:border-lilac-400 transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">✨</div>
+                    <span class="text-xs font-bold text-lilac-600 uppercase">Hasil Pembelajaran 2</span>
+                    <h3 class="font-heading font-bold text-lg text-lilac-900 mt-1">Maksud Ayat</h3>
+                    <p class="text-sm text-slate-600 mt-1.5">Menyatakan maksud ayat 33 Surah Fussilat dengan tepat melalui latihan kad padanan.</p>
+                </div>
+
+                <div onclick="switchTab('dakwah')" class="dream-card rounded-3xl p-6 cursor-pointer hover:shadow-lg hover:border-lilac-400 transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">📢</div>
+                    <span class="text-xs font-bold text-lilac-600 uppercase">Hasil Pembelajaran 3</span>
+                    <h3 class="font-heading font-bold text-lg text-lilac-900 mt-1">Maksud & Contoh Dakwah</h3>
+                    <p class="text-sm text-slate-600 mt-1.5">Menyatakan maksud dakwah dan membina contoh amalan dakwah dalam peta buih.</p>
+                </div>
+            </div>
+
+            <!-- Kad Doa Belajar (Pendahuluan 3 Minit) -->
+            <div class="dream-card rounded-3xl p-6 md:p-8 text-center border-2 border-lilac-300 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-widest text-lilac-700">Pendahuluan • Doa Belajar</span>
+                <p class="arab-text text-2xl md:text-3xl text-lilac-900 my-4 font-bold">
+                    اللَّهُمَّ افْتَحْ عَلَيْنَا حِكْمَتَكَ وَانْشُرْ عَلَيْنَا مِنْ خَزَائِنِ رَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ
+                </p>
+                <p class="text-sm text-slate-600 max-w-2xl mx-auto italic">
+                    "Ya Allah, bukakanlah ke atas kami hikmah-Mu dan limpahkanlah ke atas kami khazanah rahmat-Mu, wahai Tuhan Yang Maha Pemurah lagi Maha Penyayang."
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= 2. RPH & PAK-21 ================= -->
+        <section id="tab-rph" class="tab-panel hidden fade-in space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="font-heading text-2xl md:text-3xl font-bold text-lilac-900">Rancangan Pengajaran Harian (RPH)</h2>
+                <p class="text-slate-600 text-sm mt-1">Pendidikan Islam Tingkatan 4 • Bidang Al-Quran • 60 Minit</p>
+            </div>
+
+            <!-- Maklumat Asas RPH -->
+            <div class="dream-card rounded-3xl p-6 grid sm:grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div class="bg-lilac-50 p-3.5 rounded-2xl border border-lilac-200">
+                    <span class="text-xs text-lilac-700 font-bold uppercase block">Mata Pelajaran</span>
+                    <span class="font-semibold text-lilac-900">Pendidikan Islam</span>
+                </div>
+                <div class="bg-lilac-50 p-3.5 rounded-2xl border border-lilac-200">
+                    <span class="text-xs text-lilac-700 font-bold uppercase block">Tingkatan / Masa</span>
+                    <span class="font-semibold text-lilac-900">Tingkatan 4 • 60 Minit</span>
+                </div>
+                <div class="bg-lilac-50 p-3.5 rounded-2xl border border-lilac-200">
+                    <span class="text-xs text-lilac-700 font-bold uppercase block">Bidang</span>
+                    <span class="font-semibold text-lilac-900">Al-Quran</span>
+                </div>
+                <div class="bg-lilac-50 p-3.5 rounded-2xl border border-lilac-200">
+                    <span class="text-xs text-lilac-700 font-bold uppercase block">Topik</span>
+                    <span class="font-semibold text-lilac-900">Dakwah Pemacu Kemajuan (Surah Fussilat: 33)</span>
+                </div>
+            </div>
+
+            <!-- Standard Pembelajaran & Hasil Pembelajaran -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="dream-card rounded-3xl p-6">
+                    <h3 class="font-heading font-bold text-lg text-lilac-900 mb-3 flex items-center gap-2">🎯 Standard Pembelajaran</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-700">
+                        <li class="flex gap-2">
+                            <span class="px-2 py-0.5 rounded bg-lilac-200 text-lilac-900 font-bold text-xs h-fit">1.32.1</span>
+                            <span>Membaca ayat 33 Surah Fussilat dengan betul, lancar serta bertajwid.</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="px-2 py-0.5 rounded bg-lilac-200 text-lilac-900 font-bold text-xs h-fit">1.32.2</span>
+                            <span>Menyatakan maksud ayat.</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="px-2 py-0.5 rounded bg-lilac-200 text-lilac-900 font-bold text-xs h-fit">1.32.3</span>
+                            <span>Menyatakan maksud dakwah.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="dream-card rounded-3xl p-6">
+                    <h3 class="font-heading font-bold text-lg text-lilac-900 mb-3 flex items-center gap-2">✨ Hasil Pembelajaran</h3>
+                    <p class="text-xs font-semibold text-lilac-700 mb-2">Pada akhir pembelajaran, murid akan dapat:</p>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li>1. Membaca ayat 33 Surah Fussilat dengan betul, lancar serta bertajwid.</li>
+                        <li>2. Menyatakan maksud ayat dengan betul.</li>
+                        <li>3. Menyatakan maksud dakwah dengan betul dan memberi satu contoh dakwah.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Jadual Langkah Pengajaran -->
+            <div class="dream-card rounded-3xl p-6 overflow-x-auto">
+                <h3 class="font-heading font-bold text-lg text-lilac-900 mb-4">📅 Aktiviti Pengajaran & Pembelajaran (60 Minit)</h3>
+                <table class="w-full text-sm text-left border-collapse min-w-[680px]">
+                    <thead>
+                        <tr class="bg-lilac-100 text-lilac-900">
+                            <th class="p-3 rounded-tl-xl font-bold">Langkah / Masa</th>
+                            <th class="p-3 font-bold">Isi Pembelajaran</th>
+                            <th class="p-3 font-bold">Aktiviti Guru & Murid</th>
+                            <th class="p-3 rounded-tr-xl font-bold">Kaedah / BBM / Nilai</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-lilac-100 text-slate-700">
+                        <tr>
+                            <td class="p-3 font-semibold text-lilac-900">Pendahuluan<br><span class="text-xs text-lilac-600">(3 minit)</span></td>
+                            <td class="p-3">Salam dan doa belajar.</td>
+                            <td class="p-3">Guru memberi salam, memimpin doa dan menyemak kehadiran. Murid membaca doa dan menyedia diri.</td>
+                            <td class="p-3">Soal jawab; Adab.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-lilac-900">Set Induksi<br><span class="text-xs text-lilac-600">(5 minit)</span></td>
+                            <td class="p-3">Pengenalan dakwah.</td>
+                            <td class="p-3">Guru mempamerkan gambar murid menasihati rakan dan bertanya tentang perbuatan tersebut. Murid memerhati dan menjawab.</td>
+                            <td class="p-3">Soal jawab; Gambar.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-lilac-900">Langkah 1<br><span class="text-xs text-lilac-600">(17 minit)</span></td>
+                            <td class="p-3">Bacaan ayat 33 Surah Fussilat.</td>
+                            <td class="p-3">Guru memperdengarkan bacaan, membimbing bacaan dan membetulkan kesalahan tajwid. Murid mendengar, mengikut bacaan beramai-ramai, berpasangan dan individu.</td>
+                            <td class="p-3">Talaqqi Musyafahah; Mushaf & audio.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-lilac-900">Langkah 2<br><span class="text-xs text-lilac-600">(15 minit)</span></td>
+                            <td class="p-3">Maksud ayat.</td>
+                            <td class="p-3">Guru menerangkan maksud ayat, mengagihkan kad padanan yang sama kepada semua murid dan menyemak jawapan. Murid memadankan potongan ayat dengan maksud secara berpasangan.</td>
+                            <td class="p-3">Soal jawab; Kad padanan ayat & maksud.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-lilac-900">Langkah 3<br><span class="text-xs text-lilac-600">(15 minit)</span></td>
+                            <td class="p-3">Maksud dakwah dan contohnya.</td>
+                            <td class="p-3">Guru menerangkan maksud dakwah dan membimbing perbincangan kumpulan dengan tugasan yang sama. Murid berbincang dalam kumpulan, menulis maksud dakwah & contoh serta membentangkan hasil.</td>
+                            <td class="p-3">Perbincangan; Peta buih & lembaran kerja.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-lilac-900">Penutup<br><span class="text-xs text-lilac-600">(5 minit)</span></td>
+                            <td class="p-3">Rumusan bacaan, maksud ayat dan maksud dakwah.</td>
+                            <td class="p-3">Guru merumuskan isi, memberi maklum balas dan menutup pelajaran. Murid menyatakan maksud ayat & dakwah, menjawab tiket keluar dan membaca doa.</td>
+                            <td class="p-3">Pentaksiran lisan & tulisan; Tiket keluar.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Elemen Tambahan RPH: PAK-21, KBAT, EMK, Nilai & Elemen Islamik -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                <div class="dream-card rounded-2xl p-5">
+                    <h4 class="font-bold text-lilac-900 mb-1.5">🧠 Aras Pembelajaran & KBAT</h4>
+                    <p class="text-slate-600">Mengingat, memahami dan menganalisis. Murid menganalisis contoh dakwah yang sesuai dan berkesan.</p>
+                </div>
+                <div class="dream-card rounded-2xl p-5">
+                    <h4 class="font-bold text-lilac-900 mb-1.5">🤝 PAK-21 & Peta Pemikiran</h4>
+                    <p class="text-slate-600">Kolaborasi dan komunikasi melalui perbincangan kumpulan serta pembinaan <strong>Peta Buih</strong>.</p>
+                </div>
+                <div class="dream-card rounded-2xl p-5">
+                    <h4 class="font-bold text-lilac-900 mb-1.5">🌱 EMK & Nilai Insaniah</h4>
+                    <p class="text-slate-600">Bahasa dan nilai murni. Nilai kerjasama, berani dan sopan santun.</p>
+                </div>
+                <div class="dream-card rounded-2xl p-5">
+                    <h4 class="font-bold text-lilac-900 mb-1.5">🕌 Elemen Islamik & Amalan</h4>
+                    <p class="text-slate-600">Quranik (membaca Al-Quran), Tauhidik (beriman kepada Allah) dan beradab ketika membaca Al-Quran serta menasihati rakan dengan sopan.</p>
+                </div>
+                <div class="dream-card rounded-2xl p-5">
+                    <h4 class="font-bold text-lilac-900 mb-1.5">🧰 Bahan Bantu Mengajar (BBM)</h4>
+                    <p class="text-slate-600">Mushaf, audio, gambar, kad padanan, peta buih, lembaran kerja dan tiket keluar.</p>
+                </div>
+                <div class="dream-card rounded-2xl p-5">
+                    <h4 class="font-bold text-lilac-900 mb-1.5">📝 Refleksi Guru</h4>
+                    <p class="text-slate-600">Ruang catatan refleksi pengajaran & pencapaian murid selepas sesi PdP selesai.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. BACAAN & MAKSUD AYAT ================= -->
+        <section id="tab-ayat" class="tab-panel hidden fade-in space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="font-heading text-2xl md:text-3xl font-bold text-lilac-900">Bacaan & Maksud Ayat</h2>
+                <p class="text-slate-600 text-sm mt-1">Surah Fussilat, Ayat 33 • Talaqqi Musyafahah</p>
+            </div>
+
+            <div class="dream-card rounded-3xl p-6 md:p-10 shadow-md border-t-4 border-lilac-500">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <span class="px-3.5 py-1 rounded-full bg-lilac-100 text-lilac-900 font-bold text-xs">
+                        📖 Surah Fussilat: 33
+                    </span>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="playSampleChime()" class="px-4 py-1.5 rounded-xl bg-lilac-100 hover:bg-lilac-200 text-lilac-900 text-xs font-semibold transition flex items-center gap-1.5">
+                            🔔 Isyarat Talaqqi
+                        </button>
+                        <button onclick="toggleTajwidPanel()" class="px-4 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition flex items-center gap-1.5">
+                            💡 Panduan Tajwid
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Teks Arab Ayat 33 Surah Fussilat -->
+                <div class="bg-lilac-50 rounded-2xl p-6 md:p-10 border border-lilac-200 text-center">
+                    <p class="arab-text text-3xl md:text-5xl text-lilac-900 font-bold leading-loose">
+                        وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ ﴿٣٣﴾
+                    </p>
+                </div>
+
+                <!-- Maksud Ayat Mengikut RPH -->
+                <div class="mt-6 bg-white rounded-2xl p-5 border border-lilac-100 shadow-sm">
+                    <h4 class="text-xs font-bold text-lilac-700 uppercase tracking-wider mb-2">Maksud Ayat (Surah Fussilat: 33):</h4>
+                    <p class="text-slate-800 text-base md:text-lg leading-relaxed font-medium">
+                        "Siapakah yang lebih baik perkataannya daripada orang yang menyeru kepada Allah, beramal soleh dan mengaku dirinya sebagai orang Islam?"
+                    </p>
+                </div>
+
+                <!-- Kotak Panduan Tajwid -->
+                <div id="tajwid-panel" class="hidden mt-5 bg-amber-50/90 rounded-2xl p-5 border border-amber-200 text-sm text-amber-900 space-y-2 fade-in">
+                    <h5 class="font-bold flex items-center gap-2">💡 Catatan Tajwid Penting:</h5>
+                    <ul class="list-disc list-inside space-y-1.5">
+                        <li><strong>وَمَنْ أَحْسَنُ:</strong> Izhar Halqi — huruf nun mati (نْ) bertemu hamzah (أ) dibaca jelas tanpa dengung.</li>
+                        <li><strong>قَوْلًا مِّمَّن:</strong> Idgham Ma'al Ghunnah — tanwin (ً) bertemu mim (مّ) dibaca masuk dengan dengung 2 harakat.</li>
+                        <li><strong>مِّمَّن دَعَا:</strong> Ikhfa' Haqiqi — nun mati (نْ) bertemu dal (د) dibaca samar dengan dengung 2 harakat.</li>
+                        <li><strong>دَعَا إِلَى:</strong> Mad Jaiz Munfasil — huruf mad bertemu hamzah di lain kalimah, dibaca panjang 4 atau 5 harakat.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 4. DAKWAH & PETA BUIH ================= -->
+        <section id="tab-dakwah" class="tab-panel hidden fade-in space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="font-heading text-2xl md:text-3xl font-bold text-lilac-900">Maksud Dakwah & Peta Buih</h2>
+                <p class="text-slate-600 text-sm mt-1">Langkah 3 • Perbincangan Kumpulan, Peta Buih & Analisis Contoh Dakwah</p>
+            </div>
+
+            <!-- Maksud Dakwah Mengikut RPH -->
+            <div class="dream-card rounded-3xl p-6 md:p-8 border-l-4 border-lilac-600">
+                <h3 class="font-heading font-bold text-xl text-lilac-900 mb-3">📢 Maksud Dakwah</h3>
+                <p class="text-slate-800 text-base md:text-lg leading-relaxed bg-lilac-50 p-5 rounded-2xl border border-lilac-200 font-medium">
+                    Menyeru supaya melakukan perkara yang <strong>diperintahkan oleh Allah</strong> dan <strong>meninggalkan larangan-Nya</strong>.
+                </p>
+            </div>
+
+            <!-- Input Tambah Contoh Dakwah ke Peta Buih -->
+            <div class="dream-card rounded-2xl p-4 max-w-xl mx-auto flex flex-col sm:flex-row gap-2">
+                <input type="text" id="bubble-input" placeholder="Taip contoh dakwah anda (contoh: Mengajak rakan solat)..."
+                    class="flex-grow px-4 py-2.5 rounded-xl border border-lilac-300 focus:outline-none focus:ring-2 focus:ring-lilac-400 text-sm bg-white"
+                    onkeypress="if(event.key==='Enter') addDakwahBubble()">
+                <button onclick="addDakwahBubble()" class="px-5 py-2.5 rounded-xl bg-lilac-600 hover:bg-lilac-700 text-white font-semibold text-sm shadow transition whitespace-nowrap">
+                    ➕ Tambah Buih (+5)
+                </button>
+            </div>
+
+            <!-- Kanvas Peta Buih -->
+            <div class="dream-card rounded-3xl p-8 md:p-10 min-h-[330px] flex flex-col items-center justify-center">
+                <div class="w-40 h-40 rounded-full bg-gradient-to-br from-lilac-500 to-lilac-800 text-white flex items-center justify-center text-center p-4 shadow-xl border-4 border-white">
+                    <div>
+                        <span class="text-2xl block mb-1">📢</span>
+                        <h3 class="font-heading font-bold text-base leading-tight">Contoh Amalan Dakwah</h3>
+                    </div>
+                </div>
+                <div id="bubble-list" class="flex flex-wrap justify-center gap-3 mt-8 max-w-3xl"></div>
+            </div>
+        </section>
+
+        <!-- ================= 5. PERMAINAN PEMBELAJARAN (3 MOD) ================= -->
+        <section id="tab-permainan" class="tab-panel hidden fade-in space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="font-heading text-2xl md:text-3xl font-bold text-lilac-900">Permainan Pembelajaran Interaktif</h2>
+                <p class="text-slate-600 text-sm mt-1">Pilih satu daripada 3 permainan di bawah untuk berlatih sambil mengumpul markah & bintang!</p>
+            </div>
+
+            <!-- Tab Pemilihan 3 Permainan -->
+            <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="switchGame('roda')" id="gtab-roda" class="game-pill active px-5 py-2.5 rounded-2xl border-2 border-lilac-200 bg-white font-bold text-sm text-lilac-800 transition shadow-sm">
+                    🎡 1. Roda Dakwah
+                </button>
+                <button onclick="switchGame('padanan')" id="gtab-padanan" class="game-pill px-5 py-2.5 rounded-2xl border-2 border-lilac-200 bg-white font-bold text-sm text-lilac-800 transition shadow-sm">
+                    🧩 2. Kad Padanan Ayat & Maksud
+                </button>
+                <button onclick="switchGame('misi')" id="gtab-misi" class="game-pill px-5 py-2.5 rounded-2xl border-2 border-lilac-200 bg-white font-bold text-sm text-lilac-800 transition shadow-sm">
+                    🚀 3. Misi Pendakwah Muda
+                </button>
+            </div>
+
+            <!-- PERMAINAN 1: RODA DAKWAH -->
+            <div id="game-roda" class="game-panel dream-card rounded-3xl p-6 md:p-8 text-center space-y-6 fade-in">
+                <div>
+                    <h3 class="font-heading font-bold text-xl text-lilac-900">🎡 Roda Dakwah</h3>
+                    <p class="text-sm text-slate-600">Putar roda untuk menjana cabaran lisan atau tugasan berkaitan dakwah & ayat 33.</p>
+                </div>
+
+                <div class="relative w-64 h-64 md:w-72 md:h-72 mx-auto flex items-center justify-center">
+                    <div class="absolute -top-3 z-20 text-3xl drop-shadow-md">🔻</div>
+                    <canvas id="wheel-canvas" width="280" height="280" class="rounded-full shadow-xl border-4 border-white"></canvas>
+                </div>
+
+                <button onclick="spinDakwahWheel()" id="spin-wheel-btn" class="px-8 py-3 rounded-2xl bg-lilac-600 hover:bg-lilac-700 text-white font-bold shadow-lg transition transform hover:-translate-y-0.5">
+                    🎲 Putar Roda Dakwah
+                </button>
+
+                <div id="wheel-outcome" class="hidden max-w-lg mx-auto bg-lilac-50 border-2 border-lilac-300 rounded-2xl p-5 text-center fade-in">
+                    <span class="text-xs font-bold uppercase text-lilac-700">Cabaran Terpilih:</span>
+                    <p id="wheel-challenge-text" class="font-heading font-bold text-lg text-lilac-900 mt-1"></p>
+                    <button onclick="claimWheelScore()" id="wheel-claim-btn" class="mt-4 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow transition">
+                        ✓ Selesai Cabaran (+10 Markah)
+                    </button>
+                </div>
+            </div>
+
+            <!-- PERMAINAN 2: KAD PADANAN AYAT & MAKSUD (Langkah 2 RPH) -->
+            <div id="game-padanan" class="game-panel hidden dream-card rounded-3xl p-6 md:p-8 space-y-6 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-heading font-bold text-xl text-lilac-900">🧩 Kad Padanan Ayat & Maksud</h3>
+                        <p class="text-sm text-slate-600">Klik satu kad potongan ayat dan padankannya dengan maksud yang betul.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm font-bold text-lilac-900 bg-lilac-100 px-3 py-1.5 rounded-xl">Tepat: <span id="matched-counter">0</span>/4</span>
+                        <button onclick="initMatchingCards()" class="px-4 py-1.5 rounded-xl bg-lilac-600 hover:bg-lilac-700 text-white text-xs font-bold shadow">🔄 Main Semula</button>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-3">
+                        <h4 class="text-center font-bold text-lilac-800 text-xs uppercase tracking-wider">Potongan Ayat</h4>
+                        <div id="matching-arab-col" class="space-y-3"></div>
+                    </div>
+                    <div class="space-y-3">
+                        <h4 class="text-center font-bold text-lilac-800 text-xs uppercase tracking-wider">Maksud Potongan Ayat</h4>
+                        <div id="matching-meaning-col" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PERMAINAN 3: MISI PENDAKWAH MUDA -->
+            <div id="game-misi" class="game-panel hidden dream-card rounded-3xl p-6 md:p-8 space-y-6 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-heading font-bold text-xl text-lilac-900">🚀 Misi Pendakwah Muda</h3>
+                        <p class="text-sm text-slate-600">Pilih tindakan dakwah yang sopan dan berhemah untuk mengumpul bintang.</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 px-4 py-1.5 rounded-xl text-sm font-bold text-amber-800">
+                        ⭐ Bintang: <span id="mission-stars-count">0</span>
+                    </div>
+                </div>
+
+                <div id="mission-box" class="bg-lilac-50 border-2 border-lilac-200 rounded-3xl p-6 space-y-5">
+                    <div class="flex items-center justify-between">
+                        <span id="mission-step" class="px-3 py-1 rounded-full bg-lilac-600 text-white text-xs font-bold">Misi 1 / 4</span>
+                        <span class="text-xs font-semibold text-lilac-700">Ganjaran: ⭐ 1 Bintang & +15 Markah</span>
+                    </div>
+                    <h4 id="mission-heading" class="font-heading font-bold text-lg md:text-xl text-lilac-900"></h4>
+                    <p id="mission-situation" class="text-slate-700 text-sm md:text-base bg-white p-4 rounded-2xl border border-lilac-100"></p>
+                    <div id="mission-choices" class="space-y-2.5"></div>
+                </div>
+
+                <div id="mission-done" class="hidden text-center py-8 space-y-3 fade-in">
+                    <div class="text-5xl">🌟</div>
+                    <h4 class="font-heading font-bold text-2xl text-lilac-900">Semua Misi Selesai!</h4>
+                    <p class="text-slate-600 text-sm">Syabas kerana mengamalkan pendekatan dakwah yang sopan dan berhikmah.</p>
+                    <button onclick="resetMissionGame()" class="px-6 py-2.5 rounded-2xl bg-lilac-600 hover:bg-lilac-700 text-white font-bold shadow">🔄 Ulang Misi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6. PBD & TAHAP PENGUASAAN ================= -->
+        <section id="tab-pbd" class="tab-panel hidden fade-in space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="font-heading text-2xl md:text-3xl font-bold text-lilac-900">Pentaksiran Bilik Darjah (PBD)</h2>
+                <p class="text-slate-600 text-sm mt-1">Tahap Penguasaan ditentukan berdasarkan bukti bacaan dan kefahaman murid melalui pemerhatian bacaan, soal jawab dan lembaran kerja.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="dream-card rounded-2xl p-5 border-t-4 border-slate-400">
+                    <span class="font-heading font-extrabold text-lilac-700 text-sm">TP 1</span>
+                    <h4 class="font-bold text-slate-900 mt-1">Tahu</h4>
+                    <p class="text-xs text-slate-600 mt-1">Membaca ayat 33 Surah Fussilat dengan bimbingan guru.</p>
+                </div>
+                <div class="dream-card rounded-2xl p-5 border-t-4 border-lilac-400">
+                    <span class="font-heading font-extrabold text-lilac-700 text-sm">TP 2</span>
+                    <h4 class="font-bold text-slate-900 mt-1">Tahu dan Faham</h4>
+                    <p class="text-xs text-slate-600 mt-1">Membaca ayat dengan betul serta menyatakan maksud ayat secara ringkas.</p>
+                </div>
+                <div class="dream-card rounded-2xl p-5 border-t-4 border-lilac-500">
+                    <span class="font-heading font-extrabold text-lilac-700 text-sm">TP 3</span>
+                    <h4 class="font-bold text-slate-900 mt-1">Tahu, Faham & Boleh Buat</h4>
+                    <p class="text-xs text-slate-600 mt-1">Membaca ayat dengan lancar bertajwid serta menyatakan maksud dakwah.</p>
+                </div>
+                <div class="dream-card rounded-2xl p-5 border-t-4 border-emerald-500">
+                    <span class="font-heading font-extrabold text-lilac-700 text-sm">TP 4</span>
+                    <h4 class="font-bold text-slate-900 mt-1">Beradab</h4>
+                    <p class="text-xs text-slate-600 mt-1">Memberikan contoh dakwah dan menasihati rakan dengan sopan.</p>
+                </div>
+                <div class="dream-card rounded-2xl p-5 border-t-4 border-lilac-600">
+                    <span class="font-heading font-extrabold text-lilac-700 text-sm">TP 5</span>
+                    <h4 class="font-bold text-slate-900 mt-1">Beradab Terpuji</h4>
+                    <p class="text-xs text-slate-600 mt-1">Mengamalkan bacaan bertajwid dan bekerjasama dalam aktiviti dakwah.</p>
+                </div>
+                <div class="dream-card rounded-2xl p-5 border-t-4 border-amber-500">
+                    <span class="font-heading font-extrabold text-lilac-700 text-sm">TP 6</span>
+                    <h4 class="font-bold text-slate-900 mt-1">Beradab Mithali</h4>
+                    <p class="text-xs text-slate-600 mt-1">Menjadi teladan dalam bacaan Al-Quran dan amalan dakwah yang berkesan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 7. KUIZ TIKET KELUAR (PENUTUP) ================= -->
+        <section id="tab-kuiz" class="tab-panel hidden fade-in space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="px-3 py-1 rounded-full bg-lilac-100 text-lilac-800 text-xs font-bold">Penutup (5 Minit) • Tiket Keluar</span>
+                <h2 class="font-heading text-2xl md:text-3xl font-bold text-lilac-900 mt-2">Kuiz Tiket Keluar</h2>
+                <p class="text-slate-600 text-sm mt-1">Jawab 5 soalan ringkas untuk mengukuhkan kefahaman sebelum menutup pembelajaran.</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto dream-card rounded-3xl p-6 md:p-8 shadow-md">
+                <div class="flex items-center justify-between text-xs font-bold text-lilac-800 mb-2">
+                    <span id="quiz-step-label">Soalan 1 daripada 5</span>
+                    <span id="quiz-score-label">Skor Kuiz: 0</span>
+                </div>
+                <div class="w-full h-2.5 bg-lilac-100 rounded-full overflow-hidden mb-6">
+                    <div id="quiz-bar" class="h-full bg-lilac-500 transition-all duration-300" style="width: 20%;"></div>
+                </div>
+
+                <div id="quiz-question-box" class="space-y-5">
+                    <h3 id="quiz-question-text" class="font-heading font-bold text-lg md:text-xl text-lilac-900 leading-snug"></h3>
+                    <div id="quiz-options-list" class="space-y-3"></div>
+                </div>
+
+                <div id="quiz-summary-box" class="hidden text-center py-6 space-y-4 fade-in">
+                    <div id="quiz-badge-emoji" class="text-6xl">🏆</div>
+                    <h3 class="font-heading font-bold text-2xl text-lilac-900">Tiket Keluar Lengkap!</h3>
+                    <p id="quiz-feedback-text" class="text-slate-600 text-base"></p>
+                    <div class="inline-block bg-lilac-100 px-6 py-3 rounded-2xl border border-lilac-300">
+                        <span class="text-sm text-lilac-800 block">Markah Kuiz Anda</span>
+                        <span id="quiz-final-score" class="font-heading font-extrabold text-3xl text-lilac-900">0 / 5</span>
+                    </div>
+                    <div class="pt-3">
+                        <button onclick="resetQuizGame()" class="px-6 py-3 rounded-2xl bg-lilac-600 hover:bg-lilac-700 text-white font-bold shadow transition">
+                            🔄 Jawab Semula Kuiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="dream-card border-t border-lilac-200 mt-auto py-5">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-lilac-800">
+            <p>© 2026 <strong>Dakwah Pemacu Kemajuan</strong> • Pendidikan Islam Tingkatan 4 (Surah Fussilat: 33)</p>
+            <p>Tema: #C8A2C8 Dream Islamic 💜 • Sedia untuk GitHub Pages</p>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT INTERAKTIF ================= -->
+    <script>
+        // ===== 1. PENGURUSAN MARKAH, BINTANG & BUNYI =====
+        let totalScore = parseInt(localStorage.getItem('dakwah_c8a2c8_score') || '0', 10);
+        let totalStars = parseInt(localStorage.getItem('dakwah_c8a2c8_stars') || '0', 10);
+        let isSoundOn = true;
+
+        // Kemas kini paparan markah & bintang pada header dan permainan
+        function syncScoreUI() {
+            document.getElementById('score-desktop').textContent = totalScore;
+            document.getElementById('score-mobile').textContent = totalScore;
+            document.getElementById('stars-desktop').textContent = totalStars;
+            document.getElementById('stars-mobile').textContent = totalStars;
+            const mStars = document.getElementById('mission-stars-count');
+            if (mStars) mStars.textContent = totalStars;
+            localStorage.setItem('dakwah_c8a2c8_score', totalScore);
+            localStorage.setItem('dakwah_c8a2c8_stars', totalStars);
+        }
+
+        // Tambah markah dan bintang secara setempat
+        function awardPoints(points, stars = 0) {
+            totalScore += points;
+            totalStars += stars;
+            syncScoreUI();
+        }
+
+        // Tetapkan semula semua kemajuan dan aktiviti
+        function resetAllProgress() {
+            playTone('click');
+            totalScore = 0;
+            totalStars = 0;
+            syncScoreUI();
+            initMatchingCards();
+            resetMissionGame();
+            resetQuizGame();
+            showToast('Markah, bintang dan aktiviti telah ditetapkan semula.', '🔄');
+        }
+
+        // Hidup/matikan kesan bunyi Tone.js
+        function toggleSound() {
+            isSoundOn = !isSoundOn;
+            document.getElementById('sound-toggle-btn').textContent = isSoundOn ? '🔊' : '🔇';
+            showToast(isSoundOn ? 'Bunyi interaktif diaktifkan.' : 'Bunyi interaktif dimatikan.', '🎵');
+        }
+
+        // Jana kesan bunyi ringkas menggunakan Tone.js
+        function playTone(kind) {
+            if (!isSoundOn || typeof Tone === 'undefined') return;
+            try {
+                Tone.start();
+                const synth = new Tone.Synth().toDestination();
+                if (kind === 'correct') {
+                    synth.triggerAttackRelease('C5', '16n');
+                    setTimeout(() => synth.triggerAttackRelease('E5', '16n'), 100);
+                    setTimeout(() => synth.triggerAttackRelease('G5', '8n'), 200);
+                } else if (kind === 'wrong') {
+                    synth.triggerAttackRelease('A3', '8n');
+                } else {
+                    synth.triggerAttackRelease('E4', '32n');
+                }
+            } catch (err) {
+                // Abaikan ralat konteks audio sebelum interaksi pengguna
+            }
+        }
+
+        // Isyarat loceng talaqqi
+        function playSampleChime() {
+            playTone('correct');
+            showToast('Isyarat talaqqi musyafahah: Dengar, ikut & perhatikan tajwid.', '🔔');
+        }
+
+        // Papar notifikasi toast lembut
+        let toastTimer;
+        function showToast(message, icon = '💜') {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-text').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.remove('translate-y-[-16px]', 'opacity-0'), 10);
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('translate-y-[-16px]', 'opacity-0');
+                setTimeout(() => box.classList.add('hidden'), 300);
+            }, 2600);
+        }
+
+        // ===== 2. NAVIGASI TAB UTAMA & SUB-TAB PERMAINAN =====
+        function switchTab(tabName) {
+            playTone('click');
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-pill').forEach(btn => btn.classList.remove('active'));
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            if (activeNav) activeNav.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchGame(gameName) {
+            playTone('click');
+            document.querySelectorAll('.game-panel').forEach(panel => panel.classList.add('hidden'));
+            const targetGame = document.getElementById(`game-${gameName}`);
+            if (targetGame) targetGame.classList.remove('hidden');
+
+            document.querySelectorAll('.game-pill').forEach(btn => btn.classList.remove('active'));
+            const activePill = document.getElementById(`gtab-${gameName}`);
+            if (activePill) activePill.classList.add('active');
+        }
+
+        function toggleTajwidPanel() {
+            playTone('click');
+            document.getElementById('tajwid-panel').classList.toggle('hidden');
+        }
+
+        // ===== 3. PETA BUIH CONTOH DAKWAH (LANGKAH 3 RPH) =====
+        const initialBubbles = [
+            'Menasihati rakan dengan sopan',
+            'Mengajak rakan menunaikan solat',
+            'Berkongsi ilmu bermanfaat',
+            'Berakhlak mulia dalam pergaulan'
+        ];
+        let dakwahBubbles = JSON.parse(localStorage.getItem('dakwah_c8a2c8_bubbles')) || [...initialBubbles];
+
+        function renderBubbles() {
+            const list = document.getElementById('bubble-list');
+            list.innerHTML = '';
+            dakwahBubbles.forEach((item, idx) => {
+                const bubble = document.createElement('div');
+                bubble.className = 'px-5 py-2.5 rounded-full bg-white border-2 border-lilac-300 shadow-sm text-lilac-900 font-medium text-sm flex items-center gap-2 fade-in';
+                bubble.innerHTML = `<span>💜</span><span>${item}</span><button onclick="removeDakwahBubble(${idx})" class="ml-1 text-lilac-400 hover:text-rose-600 font-bold" title="Padam">×</button>`;
+                list.appendChild(bubble);
+            });
+        }
+
+        function addDakwahBubble() {
+            const input = document.getElementById('bubble-input');
+            const text = input.value.trim();
+            if (!text) {
+                showToast('Sila masukkan contoh dakwah terlebih dahulu.', '✍️');
+                return;
+            }
+            playTone('correct');
+            dakwahBubbles.push(text);
+            localStorage.setItem('dakwah_c8a2c8_bubbles', JSON.stringify(dakwahBubbles));
+            input.value = '';
+            awardPoints(5);
+            renderBubbles();
+            showToast('Contoh dakwah ditambah ke peta buih! +5 Markah', '💭');
+        }
+
+        function removeDakwahBubble(index) {
+            playTone('click');
+            dakwahBubbles.splice(index, 1);
+            localStorage.setItem('dakwah_c8a2c8_bubbles', JSON.stringify(dakwahBubbles));
+            renderBubbles();
+        }
+
+        // ===== 4. PERMAINAN 1: RODA DAKWAH =====
+        const wheelSegments = [
+            { label: 'Maksud Dakwah', color: '#976397', challenge: 'Nyatakan maksud dakwah: menyeru melakukan perintah Allah dan meninggalkan larangan-Nya.' },
+            { label: 'Contoh Dakwah', color: '#b383b3', challenge: 'Sebutkan satu contoh dakwah yang boleh dilakukan bersama rakan di sekolah.' },
+            { label: 'Maksud Ayat', color: '#7b4e7b', challenge: 'Nyatakan maksud ayat 33 Surah Fussilat dengan tepat.' },
+            { label: 'Bacaan Ayat', color: '#c8a2c8', challenge: 'Baca potongan ayat: وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ dengan bertajwid.' },
+            { label: 'Adab Menasihati', color: '#654065', challenge: 'Jelaskan cara menasihati rakan secara sopan dan berhemah.' },
+            { label: 'Bonus Dakwah', color: '#d4b4d4', challenge: 'Hebat! Anda berjaya memutar roda dakwah. Klik selesai untuk menuntut markah!' }
+        ];
+        let wheelAngle = 0;
+        let wheelSpinning = false;
+
+        function renderWheel() {
+            const canvas = document.getElementById('wheel-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const radius = cx - 4;
+            const slice = (2 * Math.PI) / wheelSegments.length;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            wheelSegments.forEach((seg, i) => {
+                const startAngle = i * slice;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, startAngle, startAngle + slice);
+                ctx.fillStyle = seg.color;
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(startAngle + slice / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px Inter, sans-serif';
+                ctx.fillText(seg.label, radius - 14, 4);
+                ctx.restore();
+            });
+        }
+
+        function spinDakwahWheel() {
+            if (wheelSpinning) return;
+            wheelSpinning = true;
+            playTone('click');
+            document.getElementById('wheel-outcome').classList.add('hidden');
+            const claimBtn = document.getElementById('wheel-claim-btn');
+            claimBtn.disabled = false;
+            claimBtn.textContent = '✓ Selesai Cabaran (+10 Markah)';
+
+            const randomDeg = Math.floor(Math.random() * 360) + 1440;
+            wheelAngle += randomDeg;
+            document.getElementById('wheel-canvas').style.transform = `rotate(${wheelAngle}deg)`;
+
+            setTimeout(() => {
+                wheelSpinning = false;
+                const normalized = (360 - (wheelAngle % 360) + 270) % 360;
+                const index = Math.floor(normalized / (360 / wheelSegments.length)) % wheelSegments.length;
+                document.getElementById('wheel-challenge-text').textContent = wheelSegments[index].challenge;
+                document.getElementById('wheel-outcome').classList.remove('hidden');
+                playTone('correct');
+            }, 4100);
+        }
+
+        function claimWheelScore() {
+            playTone('correct');
+            awardPoints(10);
+            const btn = document.getElementById('wheel-claim-btn');
+            btn.disabled = true;
+            btn.textContent = '✓ +10 Markah Telah Direkodkan';
+            showToast('Tahniah! +10 Markah daripada Roda Dakwah.', '🎡');
+        }
+
+        // ===== 5. PERMAINAN 2: KAD PADANAN AYAT & MAKSUD =====
+        const ayatPairs = [
+            { id: 1, arab: 'وَمَنْ أَحْسَنُ قَوْلًا', meaning: 'Siapakah yang lebih baik perkataannya' },
+            { id: 2, arab: 'مِّمَّن دَعَا إِلَى اللَّهِ', meaning: 'daripada orang yang menyeru kepada Allah' },
+            { id: 3, arab: 'وَعَمِلَ صَالِحًا', meaning: 'dan beramal soleh' },
+            { id: 4, arab: 'وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ', meaning: 'serta mengaku dirinya sebagai orang Islam' }
+        ];
+        let chosenArab = null;
+        let chosenMeaning = null;
+        let pairMatches = 0;
+
+        function shuffleArray(list) {
+            return [...list].sort(() => Math.random() - 0.5);
+        }
+
+        function initMatchingCards() {
+            const arabCol = document.getElementById('matching-arab-col');
+            const meaningCol = document.getElementById('matching-meaning-col');
+            arabCol.innerHTML = '';
+            meaningCol.innerHTML = '';
+            chosenArab = null;
+            chosenMeaning = null;
+            pairMatches = 0;
+            document.getElementById('matched-counter').textContent = '0';
+
+            shuffleArray(ayatPairs).forEach(pair => {
+                const card = document.createElement('button');
+                card.className = 'w-full p-4 rounded-2xl bg-white border-2 border-lilac-200 hover:border-lilac-400 arab-text text-2xl font-bold text-lilac-900 shadow-sm transition';
+                card.dataset.id = pair.id;
+                card.textContent = pair.arab;
+                card.onclick = () => pickMatchCard(card, 'arab');
+                arabCol.appendChild(card);
+            });
+
+            shuffleArray(ayatPairs).forEach(pair => {
+                const card = document.createElement('button');
+                card.className = 'w-full p-4 rounded-2xl bg-white border-2 border-lilac-200 hover:border-lilac-400 text-sm font-medium text-slate-800 text-left shadow-sm transition min-h-[76px]';
+                card.dataset.id = pair.id;
+                card.textContent = pair.meaning;
+                card.onclick = () => pickMatchCard(card, 'meaning');
+                meaningCol.appendChild(card);
+            });
+        }
+
+        function pickMatchCard(element, side) {
+            if (element.disabled) return;
+            playTone('click');
+
+            if (side === 'arab') {
+                if (chosenArab) chosenArab.classList.remove('border-lilac-600', 'bg-lilac-100');
+                chosenArab = element;
+            } else {
+                if (chosenMeaning) chosenMeaning.classList.remove('border-lilac-600', 'bg-lilac-100');
+                chosenMeaning = element;
+            }
+            element.classList.add('border-lilac-600', 'bg-lilac-100');
+
+            if (chosenArab && chosenMeaning) {
+                if (chosenArab.dataset.id === chosenMeaning.dataset.id) {
+                    playTone('correct');
+                    awardPoints(10);
+                    pairMatches++;
+                    document.getElementById('matched-counter').textContent = pairMatches;
+                    [chosenArab, chosenMeaning].forEach(card => {
+                        card.disabled = true;
+                        card.className = card.className.replace('border-lilac-600 bg-lilac-100', '') + ' bg-emerald-50 border-emerald-400 text-emerald-800 opacity-85';
+                    });
+                    showToast('Padanan tepat! +10 Markah', '🧩');
+                } else {
+                    playTone('wrong');
+                    const a = chosenArab;
+                    const m = chosenMeaning;
+                    setTimeout(() => {
+                        a.classList.remove('border-lilac-600', 'bg-lilac-100');
+                        m.classList.remove('border-lilac-600', 'bg-lilac-100');
+                    }, 400);
+                    showToast('Belum sepadan. Cuba pasangan lain!', '💡');
+                }
+                chosenArab = null;
+                chosenMeaning = null;
+            }
+        }
+
+        // ===== 6. PERMAINAN 3: MISI PENDAKWAH MUDA =====
+        const missionList = [
+            {
+                heading: 'Menasihati Rakan Dengan Sopan',
+                situation: 'Rakan anda terlupa menyertai bacaan doa sebelum mula belajar. Bagaimanakah cara terbaik menegurnya?',
+                choices: [
+                    'Menegurnya dengan lembut dan mengajak mengamalkan doa bersama-sama.',
+                    'Menertawakannya di hadapan rakan sekelas.',
+                    'Membiarkannya tanpa sebarang teguran.'
+                ],
+                correct: 0
+            },
+            {
+                heading: 'Mengajak Ke Arah Kebaikan',
+                situation: 'Anda melihat rakan suka membuang sampah merata-rata di kawasan sekolah. Apakah tindakan dakwah anda?',
+                choices: [
+                    'Mengajak rakan membuang sampah ke tong sampah dengan cara baik dan mesra.',
+                    'Memarahinya dengan kata-kata kasar.',
+                    'Membuat aduan palsu kepada orang lain.'
+                ],
+                correct: 0
+            },
+            {
+                heading: 'Menghayati Maksud Dakwah',
+                situation: 'Apakah inti pati dakwah yang perlu diamalkan dalam kehidupan harian?',
+                choices: [
+                    'Menyeru melakukan perkara yang diperintahkan Allah dan meninggalkan larangan-Nya.',
+                    'Hanya menyampaikan ilmu tanpa beramal.',
+                    'Memaksa orang lain mengikut kemahuan sendiri.'
+                ],
+                correct: 0
+            },
+            {
+                heading: 'Kerjasama Dalam Kumpulan',
+                situation: 'Semasa perbincangan kumpulan membina peta buih contoh dakwah, rakan anda malu memberi idea. Apakah sikap anda?',
+                choices: [
+                    'Menggalakkan dan memberi ruang kepadanya berkongsi idea dengan yakin.',
+                    'Mengabaikan pendapatnya kerana dia pendiam.',
+                    'Menyiapkan tugasan seorang diri tanpa berbincang.'
+                ],
+                correct: 0
+            }
+        ];
+        let currentMission = 0;
+
+        function renderMissionGame() {
+            const item = missionList[currentMission];
+            document.getElementById('mission-step').textContent = `Misi ${currentMission + 1} / ${missionList.length}`;
+            document.getElementById('mission-heading').textContent = item.heading;
+            document.getElementById('mission-situation').textContent = item.situation;
+            const choicesWrap = document.getElementById('mission-choices');
+            choicesWrap.innerHTML = '';
+
+            item.choices.forEach((choiceText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-2xl bg-white border-2 border-lilac-200 hover:border-lilac-500 font-medium text-sm text-slate-800 transition shadow-sm';
+                btn.textContent = choiceText;
+                btn.onclick = () => chooseMissionAnswer(idx, btn);
+                choicesWrap.appendChild(btn);
+            });
+        }
+
+        function chooseMissionAnswer(selectedIdx, btn) {
+            const item = missionList[currentMission];
+            const allBtns = document.querySelectorAll('#mission-choices button');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIdx === item.correct) {
+                playTone('correct');
+                awardPoints(15, 1);
+                btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+                showToast('Misi berjaya! ⭐ +1 Bintang & +15 Markah', '🚀');
+            } else {
+                playTone('wrong');
+                btn.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-900');
+                allBtns[item.correct].classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+                showToast('Perhatikan pilihan jawapan yang paling beradab.', '💡');
+            }
+
+            setTimeout(() => {
+                currentMission++;
+                if (currentMission < missionList.length) {
+                    renderMissionGame();
+                } else {
+                    document.getElementById('mission-box').classList.add('hidden');
+                    document.getElementById('mission-done').classList.remove('hidden');
+                }
+            }, 1200);
+        }
+
+        function resetMissionGame() {
+            currentMission = 0;
+            document.getElementById('mission-done').classList.add('hidden');
+            document.getElementById('mission-box').classList.remove('hidden');
+            renderMissionGame();
+        }
+
+        // ===== 7. KUIZ TIKET KELUAR (PENUTUP) =====
+        const exitTicketQuestions = [
+            {
+                q: 'Tajuk Dakwah Pemacu Kemajuan merujuk kepada Surah Fussilat ayat ke berapa?',
+                options: ['Ayat 30', 'Ayat 31', 'Ayat 33', 'Ayat 35'],
+                answer: 2
+            },
+            {
+                q: 'Apakah maksud dakwah yang tepat?',
+                options: [
+                    'Menyeru melakukan perkara yang diperintahkan oleh Allah dan meninggalkan larangan-Nya',
+                    'Menegur kesalahan orang lain di khalayak ramai',
+                    'Membaca Al-Quran tanpa memahami maksud',
+                    'Menyampaikan berita yang belum pasti'
+                ],
+                answer: 0
+            },
+            {
+                q: 'Menurut maksud ayat 33 Surah Fussilat, siapakah yang paling baik perkataannya?',
+                options: [
+                    'Orang yang menyeru kepada Allah, beramal soleh dan mengaku dirinya sebagai orang Islam',
+                    'Orang yang suka berdebat tanpa ilmu',
+                    'Orang yang gemar bermegah dengan harta',
+                    'Orang yang mengabaikan tanggungjawab'
+                ],
+                answer: 0
+            },
+            {
+                q: 'Bagaimanakah adab menasihati rakan yang betul?',
+                options: [
+                    'Menasihati dengan sopan, lembut dan berhemah',
+                    'Menggunakan bahasa yang kasar',
+                    'Memalukan rakan di hadapan umum',
+                    'Mengabaikan rakan yang melakukan kesilapan'
+                ],
+                answer: 0
+            },
+            {
+                q: 'Apakah contoh amalan dakwah yang sesuai dilakukan oleh murid?',
+                options: [
+                    'Mengajak rakan menunaikan solat dan berbuat kebaikan',
+                    'Meniru tugasan rakan',
+                    'Membuat bising semasa guru menerangkan pelajaran',
+                    'Menyebarkan khabar angin'
+                ],
+                answer: 0
+            }
+        ];
+        let qIndex = 0;
+        let qPoints = 0;
+
+        function renderQuizGame() {
+            const q = exitTicketQuestions[qIndex];
+            document.getElementById('quiz-step-label').textContent = `Soalan ${qIndex + 1} daripada ${exitTicketQuestions.length}`;
+            document.getElementById('quiz-score-label').textContent = `Skor Kuiz: ${qPoints}`;
+            document.getElementById('quiz-bar').style.width = `${((qIndex + 1) / exitTicketQuestions.length) * 100}%`;
+            document.getElementById('quiz-question-text').textContent = q.q;
+
+            const list = document.getElementById('quiz-options-list');
+            list.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-lilac-200 bg-white hover:border-lilac-400 font-medium text-sm text-slate-800 shadow-sm transition';
+                btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+                btn.onclick = () => answerExitQuiz(i, btn);
+                list.appendChild(btn);
+            });
+        }
+
+        function answerExitQuiz(idx, btn) {
+            const q = exitTicketQuestions[qIndex];
+            const buttons = document.querySelectorAll('#quiz-options-list button');
+            buttons.forEach(b => b.disabled = true);
+
+            if (idx === q.answer) {
+                playTone('correct');
+                qPoints++;
+                awardPoints(10);
+                btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-bold');
+                showToast('Jawapan tepat! +10 Markah', '✅');
+            } else {
+                playTone('wrong');
+                btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                buttons[q.answer].classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-bold');
+            }
+
+            setTimeout(() => {
+                qIndex++;
+                if (qIndex < exitTicketQuestions.length) {
+                    renderQuizGame();
+                } else {
+                    document.getElementById('quiz-question-box').classList.add('hidden');
+                    document.getElementById('quiz-summary-box').classList.remove('hidden');
+                    document.getElementById('quiz-final-score').textContent = `${qPoints} / ${exitTicketQuestions.length}`;
+                    document.getElementById('quiz-feedback-text').textContent =
+                        qPoints === 5
+                            ? 'Cemerlang! Anda menguasai maksud ayat, maksud dakwah dan contoh dakwah dengan sangat baik.'
+                            : qPoints >= 3
+                                ? 'Bagus! Anda telah memahami isi utama pembelajaran hari ini.'
+                                : 'Teruskan ulang kaji bacaan dan maksud ayat untuk memperkukuh kefahaman.';
+                }
+            }, 1050);
+        }
+
+        function resetQuizGame() {
+            qIndex = 0;
+            qPoints = 0;
+            document.getElementById('quiz-summary-box').classList.add('hidden');
+            document.getElementById('quiz-question-box').classList.remove('hidden');
+            renderQuizGame();
+        }
+
+        // ===== INISIALISASI HALAMAN =====
+        window.onload = () => {
+            syncScoreUI();
+            renderBubbles();
+            renderWheel();
+            initMatchingCards();
+            renderMissionGame();
+            renderQuizGame();
+        };
+    </script>
+</body>
+</html>
